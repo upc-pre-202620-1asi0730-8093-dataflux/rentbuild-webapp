@@ -18,7 +18,9 @@
     "api": "node server/index.cjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "format": "prettier --write src scripts *.js *.json *.md server/index.cjs"
+    "format": "prettier --write src scripts *.js *.json *.md server/index.cjs",
+    "test:real": "playwright test --config playwright.real.config.js",
+    "test:external": "playwright test --config playwright.external.config.js"
   },
   "dependencies": {
     "@primeuix/themes": "^1.2.5",

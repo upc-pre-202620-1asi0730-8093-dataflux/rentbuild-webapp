@@ -41,6 +41,10 @@ Thumbs.db
 
 .env
 .env.*
+!.env.example
+.qa/
+test-results-real/
+test-results-external/
 
 .test-runtime/
 test-results/

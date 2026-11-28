@@ -28,7 +28,7 @@ function submit() {
         },
         error: (error) => {
           sending.value = false;
-          message.value = [404, 501].includes(error.status)
+          message.value = [404, 501, 503].includes(error.status)
               ? "iam.recovery.unavailable"
               : "iam.recovery.error";
         },

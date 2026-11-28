@@ -1,3 +1,5 @@
+See the [current integration guide](docs/INTEGRATION_2026-11-27.md) for notifications, verification, Stripe test checkout, Maps and the connection to RentBuild Platform.
+
 # RentBuild — Vue y JavaScript
 
 Aplicación integrada de RentBuild con IAM, Profiles, Inventory, Rentals, Subscriptions, Maintenance y Shared. Las ramas de trabajo se sincronizan con develop para compartir la misma base funcional.

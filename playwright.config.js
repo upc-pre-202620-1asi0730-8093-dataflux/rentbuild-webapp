@@ -2,6 +2,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./scripts",
   testMatch: "**/*.spec.js",
+  testIgnore: ["**/real/**", "**/external/**"],
   fullyParallel: false,
   workers: 1,
   timeout: 60000,

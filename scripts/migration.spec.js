@@ -195,7 +195,7 @@ test("migrated Vue workflows preserve identities, ownership and backend restrict
       exact: true,
     })
     .click();
-  await page.getByRole("button", { name: "Confirmar", exact: true }).click();
+  await page.getByRole("button", { name: "Confirmar cancelación", exact: true }).click();
   await expect(
     page.getByText(
       "Selecciona uno de los planes disponibles para activar tu suscripción",

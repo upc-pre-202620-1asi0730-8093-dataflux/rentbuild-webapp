@@ -38,6 +38,7 @@ import { RentalsStore } from "./rentals/application/rentals.store.js";
 import { SubscriptionsStore } from "./subscriptions/application/subscriptions.store.js";
 import { MaintenanceStore } from "./maintenance/application/maintenance.store.js";
 import { IncidentStore } from "./maintenance/application/incident.store.js";
+import { NotificationInboxStore } from './shared/application/notification-inbox.store.js';
 export function configureServices() {
   configureIam();
   register(SUBSCRIPTION_ACCESS_PORT, SubscriptionAccessAclAdapter);
@@ -75,6 +76,7 @@ export function configureServices() {
 export function useServices() {
   return {
     iam: resolve(IamStore),
+    notifications: resolve(NotificationInboxStore),
     profiles: resolve(ProfilesStore),
     inventory: resolve(InventoryStore),
     rentals: resolve(RentalsStore),
@@ -87,6 +89,7 @@ export function useServices() {
 export function clearSessionData() {
   sessionEnded.next();
   const s = useServices();
+  s.notifications.clear();
   s.profiles.clearProfile();
   s.inventory.clearEquipment();
   s.inventory.clearSaveState();

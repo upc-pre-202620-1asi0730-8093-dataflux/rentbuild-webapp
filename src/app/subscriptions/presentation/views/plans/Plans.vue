@@ -5,7 +5,9 @@ import { useServices } from "../../../../app.services.js";
 import { date, money, subscriptionErrorKey } from "../../format.js";
 import Feedback from "../../../../shared/presentation/components/feedback/Feedback.vue";
 
+import { useCheckout } from "../../use-checkout.js";
 const { iam, subscriptions: store } = useServices();
+const checkout = useCheckout(iam, store);
 const { t, tm, te, locale } = useI18n();
 const selected = shallowRef(null);
 const confirmingPlanId = shallowRef(null);
@@ -17,7 +19,10 @@ const subscriptionErrorFallback = shallowRef(
   "subscriptions.plans.errors.load-current",
 );
 const busy = computed(
-  () => store.loading.value || store.subscriptionLoading.value,
+  () =>
+    store.loading.value ||
+    store.subscriptionLoading.value ||
+    checkout.busy.value,
 );
 const error = computed(() => {
   const messageKey = store.error.value
@@ -28,7 +33,9 @@ const error = computed(() => {
       );
   return messageKey ? t(messageKey) : null;
 });
-const blocked = computed(() => busy.value || Boolean(error.value));
+const blocked = computed(
+  () => busy.value || !checkout.ready.value || Boolean(error.value),
+);
 const currentPlan = computed(() =>
   store.plans.value.find(
     (plan) => plan.id === store.currentSubscription.value?.planId,
@@ -75,6 +82,10 @@ watch(
 function confirm() {
   if (!selected.value || blocked.value || confirmingPlanId.value !== null)
     return;
+  if (checkout.available.value && !store.currentSubscription.value) {
+    checkout.start(selected.value.id);
+    return;
+  }
   saved.value = false;
   cancelled.value = false;
   confirmingPlanId.value = selected.value.id;
@@ -123,7 +134,28 @@ function select(plan) {
 <template>
   <h1>{{ t("subscriptions.plans.title") }}</h1>
   <p>{{ t("subscriptions.plans.subtitle") }}</p>
-  <p class="notice">{{ t("subscriptions.plans.demo-notice") }}</p>
+  <p class="notice">
+    {{
+      t(
+        checkout.available.value
+          ? "integrations.checkout.notice"
+          : "integrations.checkout.academic",
+      )
+    }}
+  </p>
+  <p v-if="checkout.error.value" role="alert">
+    {{ t("integrations.checkout.error") }}
+  </p>
+  <p v-if="checkout.status.value" role="status">
+    {{ t("integrations.checkout.states." + checkout.status.value) }}
+  </p>
+  <button
+    v-if="checkout.status.value === 'PENDING'"
+    :disabled="checkout.busy.value"
+    @click="checkout.confirm()"
+  >
+    {{ t("integrations.checkout.refresh") }}
+  </button>
   <Feedback
     :loading="busy"
     :error="error"
@@ -249,7 +281,15 @@ function select(plan) {
       {{ planName(selected) }} ·
       {{ money(selected.price.amount, selected.price.currency, locale) }}
     </p>
-    <p>{{ t("subscriptions.plans.confirm-demo-description") }}</p>
+    <p>
+      {{
+        t(
+          checkout.available.value
+            ? "integrations.checkout.notice"
+            : "integrations.checkout.academic",
+        )
+      }}
+    </p>
     <p>
       {{
         t(

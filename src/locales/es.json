@@ -287,7 +287,8 @@
       "cancel-plan-description": "La cancelación es inmediata. Tu empresa perderá el acceso a los módulos que requieren un plan activo.",
       "cancel-plan-warning": "No se borrarán los registros existentes. Puedes contratar otro plan después y recuperar los módulos que correspondan a su categoría. Esta operación no devuelve pagos automáticamente.",
       "keep-plan": "Mantener mi plan",
-      "cancel-plan-action": "Confirmar cancelación"
+      "cancel-plan-action": "Confirmar cancelación",
+      "cancel-success": "La suscripción se canceló correctamente."
     }
   },
   "equipment": {
@@ -771,6 +772,58 @@
       "hide-history": "Ocultar historial",
       "search-toggle": "Buscar",
       "apply": "Aplicar"
+    }
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "refresh": "Actualizar",
+    "empty": "Todavía no hay notificaciones.",
+    "error": "No se pudieron cargar o actualizar algunas notificaciones. Intenta de nuevo.",
+    "markRead": "Marcar como leída",
+    "read": "Leída",
+    "sources": {
+      "iam": "Cuenta",
+      "profiles": "Perfiles",
+      "inventory": "Inventario",
+      "rentals": "Alquileres",
+      "maintenance": "Mantenimiento",
+      "subscriptions": "Suscripciones"
+    }
+  },
+  "integrations": {
+    "verification": {
+      "title": "Verificar correo",
+      "instructions": "Introduce tu contraseña para confirmar que este correo te pertenece.",
+      "resend": "Solicita un enlace nuevo si no recibiste el correo de verificación.",
+      "confirm": "Verificar mi correo",
+      "send": "Enviar enlace",
+      "verified": "Correo verificado. Ya puedes iniciar sesión.",
+      "sent": "Si la cuenta existe y necesita verificación, recibirás un enlace.",
+      "error": "No se pudo verificar el correo. Revisa el enlace y la contraseña o solicita un enlace nuevo."
+    },
+    "reset": {
+      "title": "Restablecer contraseña",
+      "confirm": "Confirmar contraseña",
+      "success": "Contraseña actualizada. Inicia sesión de nuevo.",
+      "error": "El enlace es inválido, ha vencido o la contraseña no cumple los requisitos."
+    },
+    "checkout": {
+      "notice": "Pago de prueba con Stripe. No se realizan cargos reales.",
+      "academic": "Planes académicos. No se procesan cobros reales.",
+      "error": "No se pudo completar el pago de prueba. Reintenta o revisa el estado del pago.",
+      "refresh": "Consultar estado del pago",
+      "states": {
+        "PENDING": "El pago todavía está pendiente.",
+        "PAID": "Pago de prueba confirmado. Tu plan está activo.",
+        "EXPIRED": "La sesión de pago venció."
+      }
+    },
+    "location": {
+      "title": "Buscar ubicación",
+      "description": "Consulta una dirección de referencia. Esta función no rastrea ni guarda la ubicación del equipo.",
+      "address": "Dirección",
+      "open": "Abrir en Google Maps",
+      "error": "No hay resultados o el servicio de mapas no está disponible."
     }
   }
 }

@@ -60,7 +60,7 @@ export class HttpClient {
           globalThis.location?.origin ?? "http://localhost",
       );
       if (options.params) url.search = options.params.toString();
-      const headers = { Accept: "application/json" };
+      const headers = { Accept: "application/json", ...options.headers };
       if (body !== undefined) headers["Content-Type"] = "application/json";
       const token = globalThis.localStorage?.getItem("token");
       if (token) headers.Authorization = `Bearer ${token}`;
@@ -124,7 +124,7 @@ export class HttpClient {
   put(url, body) {
     return this.request("PUT", url, body);
   }
-  patch(url, body) {
-    return this.request("PATCH", url, body);
+  patch(url, body, options) {
+    return this.request("PATCH", url, body, options);
   }
 }
