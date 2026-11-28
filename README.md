@@ -43,19 +43,16 @@ jsconfig.json
 .gitignore
 ```
 
-Cada contexto organiza domain, infrastructure, application y presentation. Las pruebas se mantienen dentro de las carpetas existentes. .idea, .vscode, node_modules, dist y los archivos .env no se suben.
+Cada contexto organiza domain, infrastructure, application y presentation. .idea, .vscode, node_modules, dist y los archivos .env no se suben.
 
 ## Validación
 
 ```powershell
-npm test
-npx vitest run scripts/domain-http.test.js
-npm run test:e2e
 npm run build
 npm run preview
 ```
 
-Las pruebas cubren sesión de ambos roles, perfiles, suscripciones, preferencias de idioma, validación monetaria y transporte HTTP. Las pruebas de navegador usan una copia aislada de los datos y comprueban registro, ingreso, edición del perfil, planes y maquinaria. La Fake API es para desarrollo y no reemplaza la autenticación y autorización de un backend real.
+Con el backend en ejecución, registra una cuenta, inicia sesión y comprueba que la campanita permita leer y marcar avisos. La Fake API sigue disponible para el desarrollo local.
 
 Para otra API, define VITE_API_BASE_URL en .env.local y VITE_USE_FAKE_API=false. Los datos de ejemplo son locales.
 

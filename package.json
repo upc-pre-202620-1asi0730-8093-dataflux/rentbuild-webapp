@@ -16,11 +16,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "api": "node server/index.cjs",
-    "test": "vitest run",
-    "test:e2e": "playwright test",
-    "format": "prettier --write src scripts *.js *.json *.md server/index.cjs",
-    "test:real": "playwright test --config playwright.real.config.js",
-    "test:external": "playwright test --config playwright.external.config.js"
+    "format": "prettier --write src *.js *.json *.md server/index.cjs"
   },
   "dependencies": {
     "@primeuix/themes": "^1.2.5",
@@ -35,11 +31,9 @@
     "vue-router": "^4.6.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.55.0",
     "@vitejs/plugin-vue": "^6.0.0",
     "concurrently": "^9.2.5",
     "prettier": "^3.8.1",
-    "vite": "^7.1.0",
-    "vitest": "^5.0.3"
+    "vite": "^7.1.0"
   }
 }

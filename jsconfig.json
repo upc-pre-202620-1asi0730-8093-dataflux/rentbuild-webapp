@@ -10,5 +10,5 @@
     }
   },
   "include": ["src/**/*.js", "src/**/*.vue", "vite.config.js"],
-  "exclude": ["node_modules", "dist", ".test-runtime", ".migration", "test-results"]
+  "exclude": ["node_modules", "dist", ".migration"]
 }

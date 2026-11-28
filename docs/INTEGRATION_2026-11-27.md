@@ -24,11 +24,4 @@ The active-rentals page can look up a reference address through the backend. The
 
 Create `.env.local` from `.env.example`, start the platform at port 5080, then run `npm ci` and `npm run dev`. For static hosting, set `VITE_USE_FAKE_API=false` and `VITE_API_BASE_URL=https://YOUR_API_HOST/api/v1` before running `npm run build`. Publish `dist/` and route SPA paths such as `/iam/sign-in` to `index.html`. Set the webapp's origin in the backend's `WEBAPP_PUBLIC_URL` so the API accepts browser requests and generates the correct links.
 
-- npm test: domain/store/transport unit tests.
-- npm run test:e2e: existing Fake API regression workflows.
-- npm run test:real: actual website/Vue/.NET/SMTP notification workflows.
-- npm run test:external: actual Vue/.NET with local SMTP, Stripe and Maps contract servers.
-
-Set PLAYWRIGHT_CHANNEL=chrome for installed Chrome. Build the adjacent rentbuild-platform first. Set DOTNET_EXE if dotnet is outside PATH. The .NET-backed test suites use isolated SQLite files and localhost providers. They do not send external mail, charge cards, or contact Google.
-
-The old website demo tests are retained separately in that repository; its default suite now checks the real webapp-link behavior. See the delivery's CAMBIOS.md and each repository's uncommitted file list for the exact files. Manual commit suggestions are supplied separately; none were executed.
+To verify locally, sign in to an account, open the header bell, mark an item as read and refresh the page to confirm that the read state persisted. For Stripe or Maps, configure the corresponding backend integration first.

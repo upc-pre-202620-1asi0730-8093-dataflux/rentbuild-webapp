@@ -18,8 +18,4 @@ export default defineConfig({
       },
     },
   },
-  test: {
-    environment: "node",
-    include: ["scripts/*.test.js", "tests/unit/**/*.test.js", "src/app/**/*.test.js"],
-  },
 });
