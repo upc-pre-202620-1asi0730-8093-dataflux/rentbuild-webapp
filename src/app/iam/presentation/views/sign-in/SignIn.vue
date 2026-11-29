@@ -95,6 +95,7 @@ function submit() {
             />
           </fieldset>
         </form>
+        <p><RouterLink to="/iam/verify-email">{{t('integrations.verification.title')}}</RouterLink></p>
         <p>
           {{ t("iam.sign-in.no-account") }}
           <RouterLink to="/iam/sign-up">{{

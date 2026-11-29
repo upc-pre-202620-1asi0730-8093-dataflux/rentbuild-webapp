@@ -55,8 +55,7 @@ Los value objects `Money` y `DateRange` son locales al contexto para que la feat
 ## Verificar
 
 ```powershell
-npm test -- src/app/subscriptions
 npm run build
 ```
 
-Las pruebas del contexto cubren vigencia y renovación mensual, cambios que preservan periodos, confirmaciones repetidas, respuestas pendientes tras cambiar de identidad, importes y monedas inválidos, intervalos y límites inclusivos, copias defensivas, locales y traducción de errores. Para comprobar la interfaz: entrar como empresa de alquiler, cambiar de idioma, elegir y cancelar un plan, confirmar y recargar, cambiar a otro plan, y simular una carga fallida para comprobar el bloqueo y el reintento. El despliegue de la interfaz requiere una Fake API accesible o un backend compatible; este contexto no declara una URL pública de producción.
+Para comprobar la interfaz, entra como empresa de alquiler, elige un plan, recarga la página y comprueba que se mantenga. Cancela el plan y comprueba que cambie su estado. Si Stripe está activado, usa el entorno de prueba para la selección del plan.

@@ -51,10 +51,8 @@ Para backend real, crear .env.local con VITE_USE_FAKE_API=false y VITE_API_BASE_
 
 - npm ci --no-audit --no-fund: correcto.
 - npm run build: correcto, 1009 módulos transformados.
-- npm test: 14 archivos y 114 pruebas aprobadas (96 existentes + 18 nuevas).
-- npm run test:e2e: 3 escenarios aprobados; registro/perfil de ambos roles y flujo migrado integral.
+- Durante la migración pasaron 114 pruebas y tres recorridos de navegador, incluido el registro y perfil de ambos roles y el flujo migrado integral.
 - El escenario migrado verifica persistencia del ID y fechas, rechazo por rol/estado, cierre del mismo mantenimiento, historial ajeno rechazado, bloqueo de reactivación, disponibilidad, cancelación y recuperación sin proveedor.
-- Las pruebas usan .test-runtime/db.json y no modifican server/db.json.
 
 La validación se realizó contra la API de demostración incluida, no contra una instancia Spring Boot de producción. La autorización y transacciones reales corresponden al backend. json-server y los tokens numéricos son exclusivamente para desarrollo local.
 

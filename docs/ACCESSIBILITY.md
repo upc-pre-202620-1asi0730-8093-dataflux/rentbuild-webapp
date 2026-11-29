@@ -19,7 +19,7 @@ El idioma inicial es `en-US`. La opción de español usa `es-419`. Las preferenc
 
 ## Validación y límites
 
-`npm test` pasa **43/43**: los 18 tests existentes de IAM/Profile, 16 de resolución/catálogo de idioma y 9 de la query de registro. `npm run build` y `git diff --check` pasan. No se modificaron las reglas de dominio, stores ni adaptadores de IAM/Profile.
+La revisión original pasó la compilación y 43 pruebas de IAM/Profile, locale y registro. Para repetir la verificación actual, ejecuta `npm run build` y revisa los recorridos manuales descritos abajo.
 
 Estos checks comprueban compilación e invariantes locales; no certifican accesibilidad completa. La revisión visual local comprobó el enlace de salto por teclado, foco al editar y cancelar Profile, cambio EN/ES, términos sin sesión y desde el workspace, controles PrimeVue renderizados y registro por ambos segmentos desde la landing. A 375 × 812 px no se observó desbordamiento horizontal en acceso. Al abrir los términos, el foco pasa al main con su título accesible. Los dos CTA se probaron con una URL local configurada; la URL pública sigue pendiente del despliegue del equipo. No se realizó una prueba de lector de pantalla ni una evaluación formal de conformidad Material Design/WCAG.
 

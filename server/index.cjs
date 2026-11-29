@@ -2,7 +2,7 @@ const jsonServer = require("json-server");
 const path = require("node:path");
 const server = jsonServer.create();
 const router = jsonServer.router(
-  process.env.MAQUIGEST_DB || path.join(__dirname, "db.json"),
+  process.env.RENTBUILD_DB || process.env.MAQUIGEST_DB || path.join(__dirname, "db.json"),
 );
 server.use(jsonServer.defaults());
 server.use(jsonServer.bodyParser);
@@ -77,6 +77,7 @@ server.post("/api/v1/authentication/sign-up", (req, res) => {
     .json({ ...user, password: undefined, firstName, lastName, companyName });
 });
 require("./migration-routes.cjs")(server, router.db);
+require("./notification-routes.cjs")(server);
 server.use(jsonServer.rewriter(require("./routes.json")));
 server.use(router);
 server.listen(Number(process.env.PORT || 3000), "0.0.0.0", () =>

@@ -5,6 +5,7 @@ import { useI18n } from "vue-i18n";
 import { useServices, clearSessionData } from "./app.services.js";
 import LanguageSwitcher from "./shared/presentation/components/language-switcher/LanguageSwitcher.vue";
 import AppFooter from "./shared/presentation/components/app-footer/AppFooter.vue";
+import NotificationBell from './shared/presentation/components/notification-bell/NotificationBell.vue';
 const { iam, subscriptions } = useServices();
 const route = useRoute();
 const router = useRouter();
@@ -72,7 +73,7 @@ const navigation = computed(() => {
       <header class="topbar">
         <span>{{ iam.currentEmail.value }}</span>
         <div class="actions">
-          <LanguageSwitcher /><pv-button
+          <NotificationBell /><LanguageSwitcher /><pv-button
             type="button"
             class="secondary"
             @click="iam.signOut(router)"

@@ -287,7 +287,8 @@
       "cancel-plan-description": "Cancellation takes effect immediately. Your company will lose access to modules requiring an active plan.",
       "cancel-plan-warning": "Existing records will not be deleted. You can subscribe again and regain the modules included in the selected plan. This operation does not automatically refund payments.",
       "keep-plan": "Keep my plan",
-      "cancel-plan-action": "Confirm cancellation"
+      "cancel-plan-action": "Confirm cancellation",
+      "cancel-success": "The subscription was cancelled successfully."
     }
   },
   "equipment": {
@@ -771,6 +772,58 @@
       "hide-history": "Hide history",
       "search-toggle": "Search",
       "apply": "Apply"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "refresh": "Refresh",
+    "empty": "No notifications yet.",
+    "error": "Some notifications could not be loaded or updated. Try again.",
+    "markRead": "Mark as read",
+    "read": "Read",
+    "sources": {
+      "iam": "Account",
+      "profiles": "Profiles",
+      "inventory": "Inventory",
+      "rentals": "Rentals",
+      "maintenance": "Maintenance",
+      "subscriptions": "Subscriptions"
+    }
+  },
+  "integrations": {
+    "verification": {
+      "title": "Verify email",
+      "instructions": "Enter your password to confirm this email belongs to you.",
+      "resend": "Request a new link if you did not receive the verification email.",
+      "confirm": "Verify my email",
+      "send": "Send link",
+      "verified": "Email verified. You can sign in now.",
+      "sent": "If the account exists and needs verification, you will receive a link.",
+      "error": "Email could not be verified. Check your link and password or request a new link."
+    },
+    "reset": {
+      "title": "Reset password",
+      "confirm": "Confirm password",
+      "success": "Password updated. Sign in again.",
+      "error": "The link is invalid, expired, or the password does not meet the requirements."
+    },
+    "checkout": {
+      "notice": "Stripe test payment. No real charges are made.",
+      "academic": "Academic plans. No real charges are processed.",
+      "error": "The test payment could not be completed. Try again or check its status.",
+      "refresh": "Check payment status",
+      "states": {
+        "PENDING": "Payment is still pending.",
+        "PAID": "Test payment confirmed. Your plan is active.",
+        "EXPIRED": "The checkout session expired."
+      }
+    },
+    "location": {
+      "title": "Find location",
+      "description": "Look up a reference address. This feature does not track or store equipment location.",
+      "address": "Address",
+      "open": "Open in Google Maps",
+      "error": "No results or the maps service is unavailable."
     }
   }
 }
