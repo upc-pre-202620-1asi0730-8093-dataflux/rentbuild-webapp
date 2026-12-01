@@ -608,11 +608,16 @@ export class RentalsStore {
     this.#rentalsApi
         .createDelivery(delivery)
         .pipe(
-            switchMap(() => this.#rentalsApi.updateRental(updatedRental)),
-            switchMap((savedRental) =>
-                this.#equipmentOperation
-                    .markAsRented(savedRental.equipmentId)
-                    .pipe(map(() => savedRental)),
+            switchMap(() =>
+                platformManagesLifecycle
+                    ? this.#rentalsApi.getRental(rentalId)
+                    : this.#rentalsApi.updateRental(updatedRental).pipe(
+                        switchMap((savedRental) =>
+                            this.#equipmentOperation
+                                .markAsRented(savedRental.equipmentId)
+                                .pipe(map(() => savedRental)),
+                        ),
+                    ),
             ),
             takeUntil(sessionEnded),
         )
