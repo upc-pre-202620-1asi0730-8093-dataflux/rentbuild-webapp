@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from "vue";
+import { computed, reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import InputText from "primevue/inputtext";
@@ -15,6 +15,16 @@ const route = useRoute();
 const form = reactive({ email: "", password: "" });
 const visible = ref(false);
 iam.clearError();
+const signInErrors = [
+  ["Invalid email or password", "iam.sign-in.errors.invalid-credentials"],
+  ["Account is not active", "iam.sign-in.errors.inactive-account"],
+];
+const errorMessage = computed(() => {
+  const message = iam.error.value;
+  if (!message) return null;
+  const known = signInErrors.find(([text]) => message.includes(text));
+  return known ? t(known[1]) : message;
+});
 function submit() {
   if (iam.loading.value) return;
   iam.signIn(
@@ -54,7 +64,7 @@ function submit() {
         <p>{{ t("iam.sign-in.card-subtitle") }}</p>
         <Feedback
             :loading="iam.loading.value"
-            :error="iam.error.value"
+            :error="errorMessage"
             :success="
             route.query.registered
               ? t('iam.sign-in.registration-success')

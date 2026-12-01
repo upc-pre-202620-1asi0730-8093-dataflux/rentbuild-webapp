@@ -67,7 +67,11 @@
       "new-to-rentbuild": "¿Nuevo en RentBuild?",
       "create-account": "Crear una cuenta",
       "registration-success": "Tu cuenta fue creada correctamente. Ya puedes iniciar sesión.",
-      "new-to-maquigest": "¿Nuevo en RentBuild?"
+      "new-to-maquigest": "¿Nuevo en RentBuild?",
+      "errors": {
+        "invalid-credentials": "El correo o la contraseña no son correctos. Revisa tus datos o crea una cuenta.",
+        "inactive-account": "Tu cuenta todavía no está activa."
+      }
     },
     "recovery": {
       "title": "Recuperar contraseña",
