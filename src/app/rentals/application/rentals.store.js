@@ -23,6 +23,12 @@ import { RentalRequestEligibilityPolicy } from "../domain/policy/rental-request-
 import { EQUIPMENT_REQUEST_AVAILABILITY_PORT } from "../infrastructure/equipment-request-availability.port.js";
 import { MAINTENANCE_INCIDENT_RESTRICTION_PORT } from "../infrastructure/maintenance-incident-restriction.port.js";
 import { RENTAL_REQUESTER_ACCESS_PORT } from "../infrastructure/rental-requester-access.port.js";
+import { environment } from "../../../environments/environment.js";
+
+// The RentBuild Platform owns the rental lifecycle: approving a request reserves
+// the equipment and creates the rental, and deliveries and returns update both.
+const platformManagesLifecycle = environment.production;
+
 export class RentalsStore {
   reschedulePendingRentalRequest(requestId, constructionUserId, period) {
     if (this.#reschedulingRequestIdSignal.value !== null) return;
@@ -602,11 +608,16 @@ export class RentalsStore {
     this.#rentalsApi
         .createDelivery(delivery)
         .pipe(
-            switchMap(() => this.#rentalsApi.updateRental(updatedRental)),
-            switchMap((savedRental) =>
-                this.#equipmentOperation
-                    .markAsRented(savedRental.equipmentId)
-                    .pipe(map(() => savedRental)),
+            switchMap(() =>
+                platformManagesLifecycle
+                    ? this.#rentalsApi.getRental(rentalId)
+                    : this.#rentalsApi.updateRental(updatedRental).pipe(
+                        switchMap((savedRental) =>
+                            this.#equipmentOperation
+                                .markAsRented(savedRental.equipmentId)
+                                .pipe(map(() => savedRental)),
+                        ),
+                    ),
             ),
             takeUntil(sessionEnded),
         )
@@ -685,15 +696,20 @@ export class RentalsStore {
     this.#rentalsApi
         .createEquipmentReturn(equipmentReturn)
         .pipe(
-            switchMap(() => this.#rentalsApi.updateRental(updatedRental)),
-            switchMap((savedRental) => {
-              const equipmentUpdate = equipmentReturn.requiresMaintenance()
-                  ? this.#equipmentOperation.markAsMaintenance(
-                      savedRental.equipmentId,
-                  )
-                  : this.#equipmentOperation.markAsAvailable(savedRental.equipmentId);
-              return equipmentUpdate.pipe(map(() => savedRental));
-            }),
+            switchMap(() =>
+                platformManagesLifecycle
+                    ? this.#rentalsApi.getRental(rentalId)
+                    : this.#rentalsApi.updateRental(updatedRental).pipe(
+                        switchMap((savedRental) => {
+                          const equipmentUpdate = equipmentReturn.requiresMaintenance()
+                              ? this.#equipmentOperation.markAsMaintenance(
+                                  savedRental.equipmentId,
+                              )
+                              : this.#equipmentOperation.markAsAvailable(savedRental.equipmentId);
+                          return equipmentUpdate.pipe(map(() => savedRental));
+                        }),
+                    ),
+            ),
             takeUntil(sessionEnded),
         )
         .subscribe({
@@ -797,7 +813,9 @@ export class RentalsStore {
     this.#updatingRequestIdState.value = requestId;
     this.#errorState.value = null;
     let operation;
-    if (targetStatus === RentalRequestStatus.APPROVED) {
+    if (targetStatus === RentalRequestStatus.APPROVED && platformManagesLifecycle) {
+      operation = this.#rentalsApi.updateRentalRequest(updatedRequest);
+    } else if (targetStatus === RentalRequestStatus.APPROVED) {
       const confirmedRental = new Rental({
         id: 0,
         equipmentId: currentRequest.equipmentId,
