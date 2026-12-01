@@ -295,6 +295,12 @@ export class InventoryStore {
         this.#loadCategories();
     }
     #loadCategories() {
+        // Categories are a protected resource: without a session the API answers 401.
+        // They load again when a user signs in, because the session change refreshes them.
+        if (!globalThis.localStorage?.getItem("token")) {
+            this.#categoriesState.value = [];
+            return;
+        }
         this.#beginOperation();
         this.#errorState.value = null;
         this.#inventoryApi

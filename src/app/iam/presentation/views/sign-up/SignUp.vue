@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from "vue";
+import { computed, reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import InputText from "primevue/inputtext";
@@ -24,6 +24,15 @@ const form = reactive({
   role: resolveRegistrationRole(route.query.role),
 });
 const error = ref(null);
+const signUpErrors = [
+  ["Email already registered", "sign-up.errors.email-taken"],
+];
+const errorMessage = computed(() => {
+  const message = error.value || iam.error.value;
+  if (!message) return null;
+  const known = signUpErrors.find(([text]) => message.includes(text));
+  return known ? t(known[1]) : message;
+});
 function submit() {
   if (iam.loading.value) return;
   error.value = null;
@@ -63,7 +72,7 @@ function submit() {
         <p>{{ t("sign-up.subtitle") }}</p>
         <Feedback
           :loading="iam.loading.value"
-          :error="error || iam.error.value"
+          :error="errorMessage"
         />
         <form @submit.prevent="submit" :aria-busy="iam.loading.value">
           <fieldset :disabled="iam.loading.value">
