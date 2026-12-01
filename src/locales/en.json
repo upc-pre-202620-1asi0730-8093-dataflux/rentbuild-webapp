@@ -70,7 +70,8 @@
       "new-to-maquigest": "New to RentBuild?",
       "errors": {
         "invalid-credentials": "The email or password is incorrect. Check your details or create an account.",
-        "inactive-account": "Your account is not active yet."
+        "inactive-account": "Your account is not active yet.",
+        "email-not-verified": "Verify your email with the link we sent you before signing in."
       }
     },
     "recovery": {
@@ -158,7 +159,10 @@
     "sign-in": "Sign in",
     "required": "This field is required.",
     "invalid-email": "Enter a valid email address.",
-    "password-length": "Password must contain at least 8 characters."
+    "password-length": "Password must contain at least 8 characters.",
+    "errors": {
+      "email-taken": "An account with that email already exists. Sign in or use another email."
+    }
   },
   "profile": {
     "title": "Profile",
