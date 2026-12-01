@@ -67,7 +67,11 @@
       "new-to-rentbuild": "New to RentBuild?",
       "create-account": "Create an account",
       "registration-success": "Your account was created successfully. You can now sign in.",
-      "new-to-maquigest": "New to RentBuild?"
+      "new-to-maquigest": "New to RentBuild?",
+      "errors": {
+        "invalid-credentials": "The email or password is incorrect. Check your details or create an account.",
+        "inactive-account": "Your account is not active yet."
+      }
     },
     "recovery": {
       "title": "Recover your password",
@@ -182,7 +186,8 @@
       "company-name-required": "Company name is required."
     },
     "complete": "Complete your personal and company information using Edit profile.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "phone-number-format": "Use digits only (7 to 15), with an optional leading +."
   },
   "subscriptions": {
     "plans": {
@@ -330,7 +335,8 @@
       "location-required": "Location is required.",
       "daily-rate-invalid": "Enter a daily rate greater than zero.",
       "weekly-rate-invalid": "Enter a weekly rate greater than zero.",
-      "edit-load-failed": "Could not load the equipment for editing. Confirm that it belongs to your company."
+      "edit-load-failed": "Could not load the equipment for editing. Confirm that it belongs to your company.",
+      "duplicate-code": "You already have equipment with that code. Use a different code."
     },
     "search": {
       "title": "Search equipment",

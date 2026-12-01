@@ -52,7 +52,16 @@ function load() {
   store.loadPlans();
   store.loadCurrentSubscription(iam.currentUserId.value);
 }
-onMounted(load);
+// Opening the page directly can mount it while the route guard still loads the
+// subscription; wait for that request instead of skipping the plans.
+onMounted(() => {
+  if (!busy.value) return load();
+  const stop = watch(busy, (value) => {
+    if (value) return;
+    stop();
+    load();
+  });
+});
 
 watch(
   () => store.subscriptionLoading.value,
