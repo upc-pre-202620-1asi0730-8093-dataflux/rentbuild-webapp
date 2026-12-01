@@ -28,6 +28,9 @@ export class RentalsApi extends BaseApi {
   getRentals() {
     return this.#rentalEndpoint.getAll();
   }
+  getRental(id) {
+    return this.#rentalEndpoint.getById(id);
+  }
   createRental(rental) {
     return this.#rentalEndpoint.create(rental);
   }
