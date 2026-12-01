@@ -159,7 +159,10 @@
     "sign-in": "Iniciar sesión",
     "required": "Este campo es obligatorio.",
     "invalid-email": "Ingresa un correo electrónico válido.",
-    "password-length": "La contraseña debe tener al menos 8 caracteres."
+    "password-length": "La contraseña debe tener al menos 8 caracteres.",
+    "errors": {
+      "email-taken": "Ya existe una cuenta con ese correo. Inicia sesión o usa otro correo."
+    }
   },
   "profile": {
     "title": "Perfil",
