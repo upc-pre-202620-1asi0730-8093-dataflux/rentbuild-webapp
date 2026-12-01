@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref, onMounted, onUnmounted, watch } from "vue";
+import { computed, reactive, ref, onMounted, onUnmounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import { useServices } from "../../../../app.services.js";
@@ -27,6 +27,15 @@ const form = reactive({
   currency: "PEN",
 });
 store.clearSaveState();
+const saveErrors = [
+  ["Equipment code already exists", "equipment.error.duplicate-code"],
+];
+const errorMessage = computed(() => {
+  const message = error.value || store.error.value;
+  if (!message) return null;
+  const known = saveErrors.find(([text]) => message.includes(text));
+  return known ? t(known[1]) : message;
+});
 onMounted(() => {
   if (editing)
     subscription = store
@@ -103,7 +112,7 @@ function submit() {
   <h1>{{ t(editing ? "equipment.edit-title" : "equipment.new-title") }}</h1>
   <Feedback
     :loading="store.loading.value || (!ready && !error)"
-    :error="error || store.error.value"
+    :error="errorMessage"
   />
   <form class="card" @submit.prevent="submit">
     <fieldset :disabled="!ready || store.loading.value">

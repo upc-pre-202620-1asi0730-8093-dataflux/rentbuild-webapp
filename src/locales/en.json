@@ -334,7 +334,8 @@
       "location-required": "Location is required.",
       "daily-rate-invalid": "Enter a daily rate greater than zero.",
       "weekly-rate-invalid": "Enter a weekly rate greater than zero.",
-      "edit-load-failed": "Could not load the equipment for editing. Confirm that it belongs to your company."
+      "edit-load-failed": "Could not load the equipment for editing. Confirm that it belongs to your company.",
+      "duplicate-code": "You already have equipment with that code. Use a different code."
     },
     "search": {
       "title": "Search equipment",

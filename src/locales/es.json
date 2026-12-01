@@ -334,7 +334,8 @@
       "location-required": "La ubicación es obligatoria.",
       "daily-rate-invalid": "Ingresa una tarifa diaria mayor que cero.",
       "weekly-rate-invalid": "Ingresa una tarifa semanal mayor que cero.",
-      "edit-load-failed": "No se pudo cargar la maquinaria para editarla. Comprueba que pertenece a tu empresa."
+      "edit-load-failed": "No se pudo cargar la maquinaria para editarla. Comprueba que pertenece a tu empresa.",
+      "duplicate-code": "Ya tienes una maquinaria con ese código. Usa un código distinto."
     },
     "search": {
       "title": "Buscar maquinaria",
