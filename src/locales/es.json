@@ -67,7 +67,11 @@
       "new-to-rentbuild": "¿Nuevo en RentBuild?",
       "create-account": "Crear una cuenta",
       "registration-success": "Tu cuenta fue creada correctamente. Ya puedes iniciar sesión.",
-      "new-to-maquigest": "¿Nuevo en RentBuild?"
+      "new-to-maquigest": "¿Nuevo en RentBuild?",
+      "errors": {
+        "invalid-credentials": "El correo o la contraseña no son correctos. Revisa tus datos o crea una cuenta.",
+        "inactive-account": "Tu cuenta todavía no está activa."
+      }
     },
     "recovery": {
       "title": "Recuperar contraseña",
@@ -182,7 +186,8 @@
       "company-name-required": "El nombre de la empresa es obligatorio."
     },
     "complete": "Completa la información personal y de tu empresa usando Editar perfil.",
-    "retry": "Volver a intentar"
+    "retry": "Volver a intentar",
+    "phone-number-format": "Ingresa solo números (7 a 15), con un + inicial opcional."
   },
   "subscriptions": {
     "plans": {
@@ -330,7 +335,8 @@
       "location-required": "La ubicación es obligatoria.",
       "daily-rate-invalid": "Ingresa una tarifa diaria mayor que cero.",
       "weekly-rate-invalid": "Ingresa una tarifa semanal mayor que cero.",
-      "edit-load-failed": "No se pudo cargar la maquinaria para editarla. Comprueba que pertenece a tu empresa."
+      "edit-load-failed": "No se pudo cargar la maquinaria para editarla. Comprueba que pertenece a tu empresa.",
+      "duplicate-code": "Ya tienes una maquinaria con ese código. Usa un código distinto."
     },
     "search": {
       "title": "Buscar maquinaria",

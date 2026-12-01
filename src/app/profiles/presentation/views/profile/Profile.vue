@@ -22,6 +22,8 @@ const fields = {
   companyName: "company-name",
 };
 const addressFields = ["street", "district", "city", "country"];
+// Optional phone: digits and spaces, with an optional leading plus sign.
+const phonePattern = "\\+?[0-9 ]{7,15}";
 const groups = [
   { title: "personal-information", keys: ["firstName", "lastName"] },
   { title: "contact-information", keys: ["contactEmail", "phoneNumber"] },
@@ -159,6 +161,8 @@ async function submit() {
                     : 'text'
               "
               :required="key !== 'phoneNumber'"
+              :pattern="key === 'phoneNumber' ? phonePattern : undefined"
+              :title="key === 'phoneNumber' ? t('profile.phone-number-format') : undefined"
             />
           </label>
           <label v-for="key in addressFields" :key="key" :for="'profile-' + key"
