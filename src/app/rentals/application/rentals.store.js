@@ -696,15 +696,20 @@ export class RentalsStore {
     this.#rentalsApi
         .createEquipmentReturn(equipmentReturn)
         .pipe(
-            switchMap(() => this.#rentalsApi.updateRental(updatedRental)),
-            switchMap((savedRental) => {
-              const equipmentUpdate = equipmentReturn.requiresMaintenance()
-                  ? this.#equipmentOperation.markAsMaintenance(
-                      savedRental.equipmentId,
-                  )
-                  : this.#equipmentOperation.markAsAvailable(savedRental.equipmentId);
-              return equipmentUpdate.pipe(map(() => savedRental));
-            }),
+            switchMap(() =>
+                platformManagesLifecycle
+                    ? this.#rentalsApi.getRental(rentalId)
+                    : this.#rentalsApi.updateRental(updatedRental).pipe(
+                        switchMap((savedRental) => {
+                          const equipmentUpdate = equipmentReturn.requiresMaintenance()
+                              ? this.#equipmentOperation.markAsMaintenance(
+                                  savedRental.equipmentId,
+                              )
+                              : this.#equipmentOperation.markAsAvailable(savedRental.equipmentId);
+                          return equipmentUpdate.pipe(map(() => savedRental));
+                        }),
+                    ),
+            ),
             takeUntil(sessionEnded),
         )
         .subscribe({
