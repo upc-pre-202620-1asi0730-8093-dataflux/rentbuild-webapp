@@ -23,6 +23,12 @@ import { RentalRequestEligibilityPolicy } from "../domain/policy/rental-request-
 import { EQUIPMENT_REQUEST_AVAILABILITY_PORT } from "../infrastructure/equipment-request-availability.port.js";
 import { MAINTENANCE_INCIDENT_RESTRICTION_PORT } from "../infrastructure/maintenance-incident-restriction.port.js";
 import { RENTAL_REQUESTER_ACCESS_PORT } from "../infrastructure/rental-requester-access.port.js";
+import { environment } from "../../../environments/environment.js";
+
+// The RentBuild Platform owns the rental lifecycle: approving a request reserves
+// the equipment and creates the rental, and deliveries and returns update both.
+const platformManagesLifecycle = environment.production;
+
 export class RentalsStore {
   reschedulePendingRentalRequest(requestId, constructionUserId, period) {
     if (this.#reschedulingRequestIdSignal.value !== null) return;
@@ -797,7 +803,9 @@ export class RentalsStore {
     this.#updatingRequestIdState.value = requestId;
     this.#errorState.value = null;
     let operation;
-    if (targetStatus === RentalRequestStatus.APPROVED) {
+    if (targetStatus === RentalRequestStatus.APPROVED && platformManagesLifecycle) {
+      operation = this.#rentalsApi.updateRentalRequest(updatedRequest);
+    } else if (targetStatus === RentalRequestStatus.APPROVED) {
       const confirmedRental = new Rental({
         id: 0,
         equipmentId: currentRequest.equipmentId,
