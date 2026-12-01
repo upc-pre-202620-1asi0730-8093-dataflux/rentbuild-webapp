@@ -186,7 +186,8 @@
       "company-name-required": "Company name is required."
     },
     "complete": "Complete your personal and company information using Edit profile.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "phone-number-format": "Use digits only (7 to 15), with an optional leading +."
   },
   "subscriptions": {
     "plans": {

@@ -186,7 +186,8 @@
       "company-name-required": "El nombre de la empresa es obligatorio."
     },
     "complete": "Completa la información personal y de tu empresa usando Editar perfil.",
-    "retry": "Volver a intentar"
+    "retry": "Volver a intentar",
+    "phone-number-format": "Ingresa solo números (7 a 15), con un + inicial opcional."
   },
   "subscriptions": {
     "plans": {
