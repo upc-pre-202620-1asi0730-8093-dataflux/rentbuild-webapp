@@ -70,7 +70,8 @@
       "new-to-maquigest": "New to RentBuild?",
       "errors": {
         "invalid-credentials": "The email or password is incorrect. Check your details or create an account.",
-        "inactive-account": "Your account is not active yet."
+        "inactive-account": "Your account is not active yet.",
+        "email-not-verified": "Verify your email with the link we sent you before signing in."
       }
     },
     "recovery": {
