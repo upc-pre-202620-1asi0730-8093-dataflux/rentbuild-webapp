@@ -18,6 +18,7 @@ iam.clearError();
 const signInErrors = [
   ["Invalid email or password", "iam.sign-in.errors.invalid-credentials"],
   ["Account is not active", "iam.sign-in.errors.inactive-account"],
+  ["Verify your email before signing in", "iam.sign-in.errors.email-not-verified"],
 ];
 const errorMessage = computed(() => {
   const message = iam.error.value;
