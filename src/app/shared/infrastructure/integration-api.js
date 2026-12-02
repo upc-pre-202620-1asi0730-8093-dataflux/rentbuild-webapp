@@ -7,10 +7,10 @@ export class IntegrationApi extends BaseApi {
       .get(environment.platformProviderApiBaseUrl + path)
       .pipe(timeout(12000));
   }
-  post(path, body) {
+  post(path, body, timeoutMs = 12000) {
     return this.http
       .post(environment.platformProviderApiBaseUrl + path, body)
-      .pipe(timeout(12000));
+      .pipe(timeout(timeoutMs));
   }
   capabilities() {
     return this.get("/capabilities");
@@ -25,7 +25,7 @@ export class IntegrationApi extends BaseApi {
     return this.post("/authentication/reset-password", { token, password });
   }
   checkout(planId) {
-    return this.post("/subscription-checkouts", { planId });
+    return this.post("/subscription-checkouts", { planId }, 32000);
   }
   confirm(reference) {
     return this.post(

@@ -12,12 +12,13 @@ export function useCheckout(iam, subscriptions) {
     available = ref(false),
     ready = ref(false),
     busy = ref(false),
-    error = ref(false),
+    error = ref(""),
     status = ref("");
   let generation = 0;
   watch(iam.currentUserId, () => {
     ++generation;
     busy.value = false;
+    error.value = "";
     status.value = "";
   });
   onBeforeUnmount(() => {
@@ -28,7 +29,7 @@ export function useCheckout(iam, subscriptions) {
     const version = ++generation,
       owner = iam.currentUserId.value;
     busy.value = true;
-    error.value = false;
+    error.value = "";
     try {
       const result = await firstValueFrom(
         api.confirm(String(route.query.checkout)),
@@ -38,7 +39,7 @@ export function useCheckout(iam, subscriptions) {
       if (result.status === "PAID")
         subscriptions.loadCurrentSubscription(owner);
     } catch {
-      if (version === generation) error.value = true;
+      if (version === generation) error.value = "integrations.checkout.error";
     } finally {
       if (version === generation) busy.value = false;
     }
@@ -53,7 +54,7 @@ export function useCheckout(iam, subscriptions) {
       if (available.value && route.query.checkout) await confirm();
     } catch {
       if (version === generation) {
-        error.value = true;
+        error.value = "integrations.checkout.error";
         ready.value = true;
       }
     }
@@ -62,7 +63,7 @@ export function useCheckout(iam, subscriptions) {
     if (busy.value || !available.value) return;
     const version = ++generation;
     busy.value = true;
-    error.value = false;
+    error.value = "";
     try {
       const result = await firstValueFrom(api.checkout(planId));
       if (version !== generation) return;
@@ -71,8 +72,18 @@ export function useCheckout(iam, subscriptions) {
         subscriptions.loadCurrentSubscription(iam.currentUserId.value);
       else if (result.checkoutUrl)
         window.location.assign(checkoutRedirect(result.checkoutUrl));
-    } catch {
-      if (version === generation) error.value = true;
+    } catch (failure) {
+      if (version !== generation) return;
+      const code = failure?.error?.code;
+      if (code === "CHECKOUT_ALREADY_PAID") {
+        error.value = "integrations.checkout.already-paid";
+        subscriptions.loadCurrentSubscription(iam.currentUserId.value);
+      } else {
+        error.value =
+          code === "CHECKOUT_PENDING"
+            ? "integrations.checkout.pending"
+            : "integrations.checkout.error";
+      }
     } finally {
       if (version === generation) busy.value = false;
     }

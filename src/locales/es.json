@@ -821,6 +821,8 @@
       "notice": "Pago de prueba con Stripe. No se realizan cargos reales.",
       "academic": "Planes académicos. No se procesan cobros reales.",
       "error": "No se pudo completar el pago de prueba. Reintenta o revisa el estado del pago.",
+      "already-paid": "El pago anterior se confirmó. Actualizamos tu plan activo.",
+      "pending": "El pago anterior sigue en proceso. Consulta su estado o vuelve a intentar en un momento.",
       "refresh": "Consultar estado del pago",
       "states": {
         "PENDING": "El pago todavía está pendiente.",

@@ -821,6 +821,8 @@
       "notice": "Stripe test payment. No real charges are made.",
       "academic": "Academic plans. No real charges are processed.",
       "error": "The test payment could not be completed. Try again or check its status.",
+      "already-paid": "The previous payment was confirmed. Your active plan has been updated.",
+      "pending": "The previous payment is still being checked. Check its status or try again in a moment.",
       "refresh": "Check payment status",
       "states": {
         "PENDING": "Payment is still pending.",

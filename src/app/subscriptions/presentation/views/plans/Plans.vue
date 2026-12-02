@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, shallowRef, watch } from "vue";
+import { computed, nextTick, onMounted, shallowRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useServices } from "../../../../app.services.js";
 import { date, money, subscriptionErrorKey } from "../../format.js";
@@ -10,6 +10,7 @@ const { iam, subscriptions: store } = useServices();
 const checkout = useCheckout(iam, store);
 const { t, tm, te, locale } = useI18n();
 const selected = shallowRef(null);
+const confirmation = shallowRef(null);
 const confirmingPlanId = shallowRef(null);
 const saved = shallowRef(false);
 const cancelling = shallowRef(false);
@@ -132,12 +133,15 @@ function isCurrent(plan) {
   const subscription = store.currentSubscription.value;
   return subscription?.planId === plan.id && subscription.isActive();
 }
-function select(plan) {
+async function select(plan) {
   if (blocked.value || isCurrent(plan)) return;
   selected.value = plan;
   saved.value = false;
   cancelled.value = false;
   cancelling.value = false;
+  checkout.error.value = "";
+  await nextTick();
+  confirmation.value?.focus();
 }
 </script>
 <template>
@@ -152,8 +156,8 @@ function select(plan) {
       )
     }}
   </p>
-  <p v-if="checkout.error.value" role="alert">
-    {{ t("integrations.checkout.error") }}
+  <p v-if="checkout.error.value && !selected" role="alert">
+    {{ t(checkout.error.value) }}
   </p>
   <p v-if="checkout.status.value" role="status">
     {{ t("integrations.checkout.states." + checkout.status.value) }}
@@ -276,8 +280,14 @@ function select(plan) {
       </button>
     </article>
   </div>
-  <section v-if="selected" class="card confirmation">
-    <h2>
+  <section
+    v-if="selected"
+    ref="confirmation"
+    class="card confirmation"
+    tabindex="-1"
+    aria-labelledby="plan-confirmation-title"
+  >
+    <h2 id="plan-confirmation-title">
       {{
         t(
           store.currentSubscription.value
@@ -316,5 +326,8 @@ function select(plan) {
         {{ t("common.cancel") }}
       </button>
     </div>
+    <p v-if="checkout.error.value" role="alert">
+      {{ t(checkout.error.value) }}
+    </p>
   </section>
 </template>
